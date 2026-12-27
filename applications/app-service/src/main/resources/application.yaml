@@ -1,0 +1,9 @@
+server:
+  port: 8080
+spring:
+  application:
+    name: ms-onclass-tecnologias
+  devtools:
+    add-properties: false
+  profiles:
+    include:
