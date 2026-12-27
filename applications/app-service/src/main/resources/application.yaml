@@ -1,9 +1,29 @@
 server:
-  port: 8080
+  port: ${SERVER_PORT:8081}
 spring:
   application:
     name: ms-onclass-tecnologias
   devtools:
     add-properties: false
-  profiles:
-    include:
+  config:
+    import:
+      - optional:file:.env[.properties]
+      - optional:file:../../.env[.properties]
+  r2dbc:
+    url: r2dbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5433}/${DB_NAME:technologies}
+    username: ${DB_USER}
+    password: ${DB_PASSWORD}
+    pool:
+      initial-size: 2
+      max-size: 10
+  flyway:
+    url: jdbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5433}/${DB_NAME:technologies}
+    user: ${DB_USER}
+    password: ${DB_PASSWORD}
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          public-key-location: ${JWT_PUBLIC_KEY_LOCATION}
+          authorities-claim-name: roles
+          authority-prefix: ROLE_
