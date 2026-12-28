@@ -4,7 +4,7 @@ import com.onclass.technology.model.exception.BusinessException;
 
 public class InvalidTechnologyException extends BusinessException {
 
-    public InvalidTechnologyException(String code, String message) {
-        super(code, message);
+    public InvalidTechnologyException(TechnologyError error) {
+        super(error.name(), error.getMessage());
     }
 }
