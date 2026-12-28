@@ -41,14 +41,16 @@ El servicio queda en `http://localhost:8081`, PostgreSQL en el puerto 5433 y la 
 
 | Método | Ruta | Rol | Descripción |
 |---|---|---|---|
-| POST | `/technologies` | `ADMIN` | Registra una tecnología |
+| POST | `/api/v1/technologies` | `ADMIN` | Registra una tecnología |
+| GET | `/api/v1/technologies?ids=1,2,3` | `ADMIN` | Devuelve id y nombre de las tecnologías que existen y omite las demás |
 
 El token es un JWT firmado con RS256 que lleva el rol en el claim `roles`, por ejemplo `["ADMIN"]`.
 
 | Estado | Cuándo |
 |---|---|
+| 200 | Consulta correcta, aunque no exista ninguna |
 | 201 | Tecnología registrada |
-| 400 | Cuerpo inválido, campo vacío, nombre de más de 50 caracteres o descripción de más de 90 |
+| 400 | Cuerpo inválido, campo vacío, nombre de más de 50 caracteres o descripción de más de 90, o `ids` ausente o no numérico |
 | 401 | Token ausente, inválido o vencido |
 | 403 | El usuario no es administrador |
 | 409 | El nombre ya existe, sin distinguir mayúsculas |
@@ -58,8 +60,10 @@ Los errores tienen la forma `{"code": "...", "message": "..."}`.
 
 ## Decisiones
 
+- **Rutas versionadas:** los endpoints de negocio cuelgan de `/api/v1`, así un cambio incompatible puede salir en `/api/v2` sin romper a quien ya consume la API.
 - **Reglas en el dominio:** la obligatoriedad y las longitudes se validan en `Technology`, sin repetirlas en el DTO.
 - **Nombre único en dos niveles:** el caso de uso consulta antes de guardar y un índice único sobre `lower(name)` cubre las peticiones simultáneas. Ambos responden 409.
+- **Consulta por varios ids:** quien valida un conjunto de tecnologías hace una sola llamada en lugar de una por id.
 - **Sin bloqueos al atender peticiones:** todo el flujo usa `Mono`. Flyway usa JDBC solo durante el arranque.
 - **Sin sesión:** cada petición se autentica con su token.
 

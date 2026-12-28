@@ -5,7 +5,6 @@ import com.onclass.technology.api.dto.ErrorResponse;
 import com.onclass.technology.api.error.ErrorResponseWriter;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
-import org.springframework.http.HttpMethod;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.config.Customizer;
 import org.springframework.security.config.annotation.web.reactive.EnableWebFluxSecurity;
@@ -36,7 +35,7 @@ public class SecurityConfig {
                 .requestCache(cache -> cache.requestCache(NoOpServerRequestCache.getInstance()))
                 .authorizeExchange(exchanges -> exchanges
                         .pathMatchers(DOCUMENTATION_PATHS).permitAll()
-                        .pathMatchers(HttpMethod.POST, TechnologyRouter.TECHNOLOGIES_PATH).hasRole(ADMIN_ROLE)
+                        .pathMatchers(TechnologyRouter.TECHNOLOGIES_PATH).hasRole(ADMIN_ROLE)
                         .anyExchange().authenticated())
                 .exceptionHandling(errors -> errors
                         .authenticationEntryPoint(authenticationEntryPoint)

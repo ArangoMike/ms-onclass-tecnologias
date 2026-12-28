@@ -1,5 +1,8 @@
 package com.onclass.technology.model.exception;
 
+import lombok.Getter;
+
+@Getter
 public abstract class BusinessException extends RuntimeException {
 
     private final String code;
@@ -7,9 +10,5 @@ public abstract class BusinessException extends RuntimeException {
     protected BusinessException(String code, String message) {
         super(message);
         this.code = code;
-    }
-
-    public String getCode() {
-        return code;
     }
 }
